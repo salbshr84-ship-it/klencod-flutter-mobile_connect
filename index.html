@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mobile Connect</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101827;color:white;font-family:Arial,sans-serif}
+header{background:#172438;padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #29384d}
+.logo{font-size:23px;font-weight:bold;color:#34d399}
+.container{max-width:1100px;margin:35px auto;padding:15px}
+h1{font-size:30px}
+.subtitle{color:#9caec2;line-height:1.8}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:25px}
+.card{background:#1b293c;padding:22px;border:1px solid #30445d;border-radius:15px}
+.card h2{font-size:19px;color:#34d399}
+.info{padding:12px 0;border-bottom:1px solid #34445a}
+.info span{color:#a9b7c9}
+button,.upload{display:inline-block;background:#10b981;color:#06271d;border:0;padding:13px 19px;border-radius:9px;font-size:15px;font-weight:bold;cursor:pointer;margin-top:12px}
+input[type=file]{display:none}
+.result{color:#b8c9da;line-height:2;overflow-wrap:anywhere}
+footer{text-align:center;color:#8190a4;padding:30px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}header{padding:18px}h1{font-size:25px}}
+</style>
+</head>
+<body>
+<header><div class="logo">Mobile Connect</div><div>لوحة التحكم</div></header>
+<div class="container">
+<h1>مرحباً بك في Mobile Connect</h1>
+<p class="subtitle">منصة لمشاركة الملفات ومعرفة معلومات الجهاز الأساسية بموافقة مستخدم الجهاز.</p>
+<div class="grid">
+<section class="card">
+<h2>📱 معلومات جهازي</h2>
+<div class="info">النظام: <span id="system">...</span></div>
+<div class="info">المتصفح: <span id="browser">...</span></div>
+<div class="info">حجم الشاشة: <span id="screen">...</span></div>
+<div class="info">اللغة: <span id="language">...</span></div>
+<button onclick="showInfo()">تحديث المعلومات</button>
+</section>
+<section class="card">
+<h2>📂 مشاركة الملفات</h2>
+<p class="subtitle">اختر الصور أو الملفات التي تريد مشاركتها.</p>
+<label class="upload" for="files">اختيار الملفات</label>
+<input id="files" type="file" multiple>
+<div class="result" id="fileList">لم يتم اختيار ملفات.</div>
+</section>
+<section class="card">
+<h2>🔐 الخصوصية</h2>
+<p class="subtitle">لا يتم جمع الملفات تلقائياً. أنت تختار ما تريد مشاركته بنفسك.</p>
+<div class="info">مشاركة الملفات: اختيار يدوي</div>
+<div class="info">الوصول إلى البيانات الخاصة: غير متاح</div>
+</section>
+<section class="card">
+<h2>🌐 حالة الموقع</h2>
+<div class="info">الاتصال: <span id="connection"></span></div>
+<div class="info">المنصة: <span id="platform"></span></div>
+<p class="subtitle">هذه نسخة أولية تعمل داخل المتصفح. لم تتم إضافة خادم لنقل الملفات بين الأجهزة بعد.</p>
+</section>
+</div>
+</div>
+<footer>Mobile Connect © 2026</footer>
+<script>
+function showInfo(){
+ const ua=navigator.userAgent;
+ document.getElementById("system").textContent=/Android/i.test(ua)?"Android":/iPhone|iPad/i.test(ua)?"iOS":/Windows/i.test(ua)?"Windows":/Mac/i.test(ua)?"Mac":"غير معروف";
+ document.getElementById("browser").textContent=/Edg/i.test(ua)?"Edge":/Chrome/i.test(ua)?"Chrome":/Firefox/i.test(ua)?"Firefox":/Safari/i.test(ua)?"Safari":"متصفح آخر";
+ document.getElementById("screen").textContent=screen.width+" × "+screen.height;
+ document.getElementById("language").textContent=navigator.language;
+ document.getElementById("platform").textContent=navigator.platform||"غير متاح";
+ document.getElementById("connection").textContent=navigator.onLine?"متصل بالإنترنت":"غير متصل";
+}
+document.getElementById("files").addEventListener("change",function(){
+ const list=document.getElementById("fileList");list.innerHTML="";
+ Array.from(this.files).forEach(file=>{
+  const item=document.createElement("div");
+  item.textContent="📄 "+file.name+" ("+(file.size/1024).toFixed(1)+" KB)";
+  list.appendChild(item);
+ });
+});
+showInfo();
+</script>
+</body>
+</html>
